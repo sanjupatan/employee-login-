@@ -1,0 +1,354 @@
+/* Updated CSS for Full Background Image Coverage */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url(loginbg2.png);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Keeps image fixed while scrolling */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh; /* Ensures full height */
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  /* Removed background-image from here, as it's now on body */
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loginForm {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.loginForm:hover {
+  transform: translateY(-5px);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #fff;
+  font-weight: 300;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: #fff;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.3);
+  outline: none;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.login-btn,
+.save-btn,
+.save-next-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+}
+
+.login-btn:hover,
+.save-btn:hover,
+.save-next-btn:hover {
+  background: linear-gradient(45deg, #5a6fd8, #6a4190);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Updated Section Backgrounds to Semi-Transparent for Image Visibility */
+.personallist {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  color: #000;
+  padding: 40px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 700px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.personallist h2 {
+  color: #333;
+  text-align: center;
+}
+
+.personalinput label {
+  color: #000;
+  font-weight: 600;
+}
+
+.personalinput input {
+  background: #f2f2f2;
+  color: #000;
+  border: 1px solid #ccc;
+}
+
+.personalinput input:focus {
+  background: #fff;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.save-btn {
+  width: 150px;
+}
+
+.save-next-btn {
+  width: 150px;
+}
+
+.educationlist {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  color: #000;
+  padding: 40px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 700px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.educationlist h2 {
+  color: #333;
+  text-align: center;
+}
+
+.educationlist h3 {
+  color: #333;
+}
+
+.educationinput input {
+  background: #f2f2f2;
+  color: #000;
+  border: 1px solid #ccc;
+}
+
+input::placeholder {
+  color: #111111;
+}
+
+.educationinput input:focus {
+  background: #fff;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.save-btn {
+  width: 150px;
+}
+
+.save-next-btn {
+  width: 150px;
+}
+
+.certificate-container {
+  margin-bottom: 10px;
+}
+
+#experienceDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#experienceDetails input {
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.experience-section {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  color: #000;
+  padding: 40px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 700px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.experience-section h2 {
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.experience-section label {
+  display: inline-block;
+  margin-right: 20px;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.experience-section input[type="radio"] {
+  margin-right: 5px;
+  accent-color: #667eea;
+}
+
+#experienceDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#experienceDetails label {
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+#experienceDetails input {
+  background: #f2f2f2;
+  color: #000;
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#experienceDetails input:focus {
+  background: #fff;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+  outline: none;
+}
+
+.other-details {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  color: #000;
+  padding: 40px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 700px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.other-details h2 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.other-details h3 {
+  color: #333;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.other-details label {
+  color: #000;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.other-details input {
+  background: #f2f2f2;
+  color: #000;
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.other-details input:focus {
+  background: #fff;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+  outline: none;
+}
+
+.other-details input[type="file"] {
+  margin-bottom: 20px;
+}
+
+.save-btn,
+.save-next-btn {
+  width: 150px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    width: 90%;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .loginForm,
+  .personallist {
+    width: 90%;
+    padding: 25px;
+  }
+}

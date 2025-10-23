@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Forgot Password / Personal Details</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <div id="loginForm" class="loginForm">
+      <h2>LOGIN</h2>
+      <form id="loginFormElement">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <button type="button" class="login-btn" onclick="showPersonalDetails()">Login</button>
+      </form>
+
+      <p><a href="#" onclick="showForgotForm()">Forgot Password?</a></p>
+    </div>
+    
+    <div id="forgotForm" class="loginForm" style="display: none;">
+      <h2>FORGOT PASSWORD</h2>
+      <form id="forgotFormElement">
+        <div class="input-group">
+          <label for="resetEmail">Enter your Email</label>
+          <input type="email" id="resetEmail" name="resetEmail" required />
+        </div>
+        <button type="submit" class="login-btn">Get a Code</button>
+      </form>
+      <p><a href="#" onclick="showLoginForm()">Back to Login</a></p>
+    </div>
+
+    <div id="personalDetails" class="personallist" style="display: none;">
+      <h2>Personal Details</h2>
+      <form id="personalFormElement">
+        <div class="personalinput">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required />
+
+          <label for="fatherName">Father Name</label>
+          <input type="text" id="fatherName" name="fatherName" required />
+
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" required />
+
+          <label for="permanentAddress">Permanent Address</label>
+          <input type="text" id="permanentAddress" name="permanentAddress" required />
+
+          <label for="bloodGroup">Blood Group</label>
+          <input type="text" id="bloodGroup" name="bloodGroup" required />
+
+          <label for="mobile">Mobile</label>
+          <input type="tel" id="mobile" name="mobile" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="emergency">Emergency Contact Number</label>
+          <input type="tel" id="emergency" name="emergency" required />
+        </div>
+
+
+        <button type="button" class="save-btn" onclick="showLoginForm()">Save</button>
+        <button type="button" class="save-next-btn" onclick="showEducationDetails()">Save & Next</button>
+      </form>
+    </div>
+
+    <div id="educationDetails" class="educationlist" style="display: none;">
+      <h2>Educational Details</h2>
+      <form id="educationFormElement">
+        <div class="educationinput">
+          <b><h3>SSC</h3></b>
+          <input type="text" id="sscHTNo" placeholder="Hall Ticket Number" name="sscHTNo" required />
+          <input type="tel" id="sscPassoutYear" placeholder="Passout Year" name="sscPassoutYear" required />
+          <input type="text" id="sscSchoolName" placeholder="School Name" name="sscSchoolName" required />
+          <label for="sscDocument">Upload Document:</label>
+          <input type="file" id="sscDocument" name="sscDocument" accept=".pdf,.doc,.docx,.txt" required />
+          
+          <b><h3>Intermediate</h3></b>
+          <input type="text" id="interHTNo" placeholder="Hall Ticket Number" name="interHTNo" required />
+          <input type="tel" id="interPassoutYear" placeholder="Passout Year" name="interPassoutYear" required />
+          <input type="text" id="interCollegeName" placeholder="College Name" name="interCollegeName" required />
+          <label for="interDocument">Upload Document:</label>
+          <input type="file" id="interDocument" name="interDocument" accept=".pdf,.doc,.docx,.txt" required />
+
+          <b><h3>Graduation</h3></b>
+          <input type="text" id="gradCollegeName" placeholder="College Name" name="gradCollegeName" required />
+          <input type="tel" id="gradPassoutYear" placeholder="Passout Year" name="gradPassoutYear" required />
+          <label for="gradDocument">Upload Document:</label>
+          <input type="file" id="gradDocument" name="gradDocument" accept=".pdf,.doc,.docx,.txt" required />
+        
+          <b><h3>Post Graduation</h3></b>
+          <input type="text" id="postGradCollegeName" placeholder="College Name" name="postGradCollegeName" />
+          <input type="tel" id="postGradPassoutYear" placeholder="Passout Year" name="postGradPassoutYear" />
+          <label for="postGradDocument">Upload Document:</label>
+          <input type="file" id="postGradDocument" name="postGradDocument" accept=".pdf,.doc,.docx,.txt" />
+
+          <h3>Other Certificates (Optional)</h3>
+          <div id="certificates">
+            <div class="certificate-container">
+              <input type="text" placeholder="Institute Name" />
+              <input type="text" placeholder="Course Name" />
+              <label>Upload Document:</label>
+              <input type="file" accept=".pdf,.doc,.docx,.txt" />
+              <button type="button" id="addCertBtn" class="add-cert-btn" onclick="addCertificate()">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="save-btn" onclick="showPersonalDetails()">Back</button>
+        <button type="button" class="save-next-btn" onclick="showExperienceDetails()">Save & Next</button>
+      </form>
+    </div>
+
+    <div id="experienceDetailsSection" class="experience-section" style="display: none;">
+      <b><h2>Experience</h2></b>
+      <form id="experienceFormElement">
+        <label>
+          <input type="radio" name="experience" value="yes" onclick="toggleExperience(true)">
+          Yes
+        </label>
+        <label>
+          <input type="radio" name="experience" value="no" onclick="toggleExperience(false)">
+          No
+        </label><br>
+
+        <div id="experienceDetails" style="display: none; margin-top: 15px;">
+          <label for="companyName">Company Name:</label>
+          <input type="text" id="companyName" name="companyName" placeholder="Enter company name">
+
+          <label for="designation">Designation:</label>
+          <input type="text" id="designation" name="designation" placeholder="Enter designation">
+
+          <label for="doj">Date of Joining:</label>
+          <input type="date" id="doj" name="doj">
+
+          <label for="dor">Date of Relieving:</label>
+          <input type="date" id="dor" name="dor">
+        </div>
+
+        <button type="button" class="save-btn" onclick="showEducationDetails()">Back</button>
+        <button type="button" class="save-next-btn" onclick="showOtherDetails()">Save & Next</button>
+      </form>
+    </div>
+
+    <div id="otherDetails" class="other-details" style="display: none;">
+      <h2>Other Details</h2>
+      <form id="otherDetailsFormElement">
+        <h3>Aadhar</h3>
+        <label for="aadharNumber">Aadhar Number</label>
+        <input type="text" id="aadharNumber" name="aadharNumber" required />
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        
+        <h3>PAN</h3>
+        <label for="panNumber">PAN Number</label>
+        <input type="text" id="panNumber" name="panNumber" required />
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        
+        <h3>Bank Passbook</h3>
+        <label for="bankName">Bank Name</label>
+        <input type="text" id="bankName" name="bankName" required />
+        <label for="accountNumber">Account Number</label>
+        <input type="text" id="accountNumber" name="accountNumber" required />
+        <label for="ifscCode">IFSC Code</label>
+        <input type="text" id="ifscCode" name="ifscCode" required />
+        <label for="branchName">Branch Name</label>
+        <input type="text" id="branchName" name="branchName" required />
+
+        <button type="button" class="save-btn" onclick="showExperienceDetails()">Back</button>
+        <button type="button" class="save-next-btn" onclick="showLoginForm()">Save & Next</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  let certCount = 1;
+
+  function addCertificate() {
+    certCount++;
+    const container = document.getElementById("certificates");
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("certificate-container");
+    newDiv.innerHTML = `
+      <input type="text" placeholder="Institute Name ${certCount}" />
+      <input type="text" placeholder="Course Name ${certCount}" />
+      <label>Upload Document:</label>
+      <input type="file" accept=".pdf,.doc,.docx,.txt" />
+    `;
+    container.appendChild(newDiv);
+  }
+
+  function toggleExperience(isExperienced) {
+    const details = document.getElementById("experienceDetails");
+    details.style.display = isExperienced ? "block" : "none";
+  }
+
+  function showLoginForm() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+   
+  }
+
+  function showForgotForm() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "block";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+    
+  }
+
+  function showPersonalDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "block";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+   
+  }
+
+  function showEducationDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "block";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+
+  }
+
+  function showExperienceDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "block";
+    document.getElementById("otherDetails").style.display = "none";
+    
+  }
+
+  function showOtherDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "block";
+    
+  }
+</script>
+</body>
+</html>
